@@ -2,6 +2,12 @@
 
 Save and organise your bookmarks. Paste a URL and Markit scrapes the title, description, and thumbnail automatically. Group bookmarks into collections and access them from any browser.
 
+## Try the demo
+
+Select **Try the demo** on the sign-in screen to explore a sample library without registering. Changes stay in this tab’s session storage across refreshes. Exit the demo or close the tab to discard them. New links use the domain as an editable title so the demo never submits your URLs to the scraping API.
+
+Run the isolation test from the frontend directory with `node --test tests/demo.test.mjs`.
+
 ## Tech Stack
 
 **Frontend** — React 19, React Router 7, TypeScript, Vite, Tailwind CSS v4, Sonner, Iconoir

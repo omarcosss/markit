@@ -1,3 +1,5 @@
+import { demoUser, endDemo, isDemo } from "./demo";
+import { emitNavigate } from "../lib/events";
 import { api } from "../lib/api";
 import type { User, UserCreate, UserUpdate } from "../types";
 
@@ -12,11 +14,14 @@ export const usersService = {
       password,
     }),
 
-  logout: () =>
-    api.post<void>("/users/logout"),
+  async logout() {
+    if (!isDemo()) return api.post<void>("/users/logout");
+    endDemo();
+    emitNavigate({ type: "all" });
+  },
 
   me: () =>
-    api.get<User>("/users/me"),
+    isDemo() ? demoUser() : api.get<User>("/users/me"),
 
   // Profile changes and account deletion both require the current password.
   update: (data: UserUpdate & { current_password: string }) =>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Search, Xmark } from "iconoir-react";
+import { isDemo } from "../services/demo";
 import Button from "../components/Button";
 import { ApiError } from "../lib/api";
 import { bookmarksService } from "../services/bookmarks";
@@ -27,9 +28,13 @@ const PAGE_SIZE_KEY = "markit:pageSize";
 const PAGE_SIZE_OPTIONS = [16, 32, 48, 64];
 const DEFAULT_PAGE_SIZE = 16;
 
+function preferences() {
+  return isDemo() ? null : localStorage;
+}
+
 function readPageSize(): number {
   try {
-    const saved = Number(localStorage.getItem(PAGE_SIZE_KEY));
+    const saved = Number(preferences()?.getItem(PAGE_SIZE_KEY));
     return PAGE_SIZE_OPTIONS.includes(saved) ? saved : DEFAULT_PAGE_SIZE;
   } catch {
     return DEFAULT_PAGE_SIZE;
@@ -61,7 +66,7 @@ export default function DashboardPage() {
   const listRef = useRef<HTMLDivElement>(null);
   const [filtersOpen, setFiltersOpen] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(FILTERS_OPEN_KEY) === "true";
+      return preferences()?.getItem(FILTERS_OPEN_KEY) === "true";
     } catch {
       return false;
     }
@@ -89,7 +94,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(FILTERS_OPEN_KEY, String(filtersOpen));
+      preferences()?.setItem(FILTERS_OPEN_KEY, String(filtersOpen));
     } catch {
       // storage unavailable (private mode, blocked) — the toggle still works
     }
@@ -225,7 +230,7 @@ export default function DashboardPage() {
     setPageSize(size);
     setPage(1);
     try {
-      localStorage.setItem(PAGE_SIZE_KEY, String(size));
+      preferences()?.setItem(PAGE_SIZE_KEY, String(size));
     } catch {
       // storage unavailable — the choice lasts for this visit only
     }

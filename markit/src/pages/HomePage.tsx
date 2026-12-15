@@ -1,5 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import { startDemo } from "../services/demo";
+import { emitNavigate } from "../lib/events";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import { usersService } from "../services/users";
@@ -58,6 +60,16 @@ export default function HomePage() {
   function handleEmailChange(e: ChangeEvent<HTMLInputElement>) {
     setEmail(e.target.value);
     if (form === "signup" && emailError) setEmailError(validateEmail(e.target.value));
+  }
+
+  function handleDemo() {
+    try {
+      startDemo();
+      emitNavigate({ type: "all" });
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start demo");
+    }
   }
 
   async function handleLogin(e: FormEvent) {
@@ -144,12 +156,17 @@ export default function HomePage() {
               <Button type="submit" form="signInForm" loading={loading} className="w-full mt-2 justify-center" size="lg">
                 Sign in
               </Button>
-              <p className="text-sm text-stone-600 flex gap-4 p-4 justify-center items-center text-nowrap">
+              <div className="text-sm text-stone-600 flex gap-4 p-4 justify-center items-center text-nowrap">
                 <div className="divisor" />
                 Don't have an account?
                 <div className="divisor" />
-              </p>
+              </div>
               <Button variant="secondary" className="justify-center" onClick={onSwitchToSignup} size="lg">Create account</Button>
+              <p className="mt-2 text-center text-sm text-stone-500">or</p>
+              <Button variant="secondary" size="lg" disabled={loading} onClick={handleDemo} className="mt-3 justify-center text-teal-800">
+                Try the demo
+              </Button>
+              <p className="mt-2 text-center text-sm text-stone-500">No account needed. Changes stay in this tab.</p>
             </>
             :
             <>

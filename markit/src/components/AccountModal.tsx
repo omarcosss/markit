@@ -1,3 +1,4 @@
+import { isDemo } from "../services/demo";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { EditPencil, Lock, LogOut, NavArrowLeft, Trash } from "iconoir-react";
 import { toast } from "sonner";
@@ -182,6 +183,16 @@ function Overview({
   onDelete: () => void;
   onLogout: () => void;
 }) {
+  if (isDemo()) {
+    return (
+      <div className="flex flex-col items-center gap-5 text-center">
+        <h3 className="text-xl font-semibold">Demo account</h3>
+        <p>Explore bookmarks and collections in this tab. Exiting clears your changes.</p>
+        <Button onClick={onLogout}>Exit demo</Button>
+      </div>
+    );
+  }
+
   const firstName = user.name?.split(" ")[0];
   const avatarUrl = getAvatarUrl(user.email);
 

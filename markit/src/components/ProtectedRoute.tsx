@@ -5,11 +5,7 @@ import { usersService } from "../services/users";
 
 type SessionState = "checking" | "signed-in" | "signed-out";
 
-/**
- * Guards a route by asking the server whether the session cookie is valid.
- * A stale or forged cookie can't open the page: the server decides, not a
- * value stored in the browser.
- */
+// Demo sessions use local data. Real accounts require a valid server session.
 export default function ProtectedRoute({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>("checking");
 

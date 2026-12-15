@@ -1,3 +1,5 @@
+import { isDemo } from "../services/demo";
+
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 // Sent on every state-changing request. Cross-origin pages can't add it without
@@ -21,6 +23,7 @@ export class ApiError extends Error {
 const NETWORK_MESSAGE = "Can't reach the server. Check your connection and try again.";
 
 async function send(path: string, init: RequestInit): Promise<Response> {
+  if (isDemo()) throw new ApiError(403, "Unavailable in demo mode.");
   try {
     return await fetch(`${BASE_URL}${path}`, {
       credentials: "include",
