@@ -121,11 +121,11 @@ export default function HomePage() {
     <main className="flex flex-col items-center justify-center min-h-screen max-md:min-h-dvh gap-6 max-md:gap-0 bg-stone-100 max-md:bg-white p-2 max-md:p-0">
       <div className="overflow-hidden grid grid-cols-1 md:grid-cols-5 grid-rows-[auto_1fr] md:grid-rows-1 w-full max-w-4xl max-md:min-h-dvh md:border md:border-stone-200 md:rounded-4xl md:shadow-xl">
         <div className="relative row-span-1 col-span-1 md:col-span-2 bg-stone-50 md:border-r md:border-stone-200 py-14 px-6 items-end flex flex-col gap-4 overflow-hidden">
-          <img src="/logo.svg" className="w-1/2" alt="Markit" />
+          <img src="/logo.svg" className="w-1/2" />
           <h4 className="text-right">
             {locale === "pt-BR" ? <>Salve seus <strong className="text-teal-700">links</strong> onde e quando quiser.</> : <>Book<span className="font-bold">mark <span className="text-teal-600">it</span></span> wherever, whenever.</>}
           </h4>
-          <img src={form == "login" ? "/float.svg" : "/clumsy.svg"} className="welcome-character" alt="" />
+          <img src={form == "login" ? "/float.svg" : "/clumsy.svg"} className="welcome-character " />
         </div>
         <div className="flex flex-col row-span-1 col-span-1 md:col-span-3 px-8 md:px-14 py-6 md:py-10 bg-white">
           <LanguageSelect />
@@ -163,9 +163,9 @@ export default function HomePage() {
               <Button type="submit" form="signInForm" loading={loading} className="w-full mt-2 justify-center" size="lg">
                 {t("Sign in")}
               </Button>
-              <div className="text-sm text-stone-600 flex gap-2 py-4 justify-center items-center text-center">
+              <div className="text-sm text-stone-600 grid grid-cols-[1fr_3fr_1fr] grid-rows-1 gap-2 py-4 justify-center items-center text-center">
                 <div className="divisor" />
-                {t("Don't have an account?")}
+                <p className="">{t("Don't have an account?")}</p>
                 <div className="divisor" />
               </div>
               <Button variant="secondary" className="justify-center" onClick={onSwitchToSignup} size="lg">{t("Create account")}</Button>
