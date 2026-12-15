@@ -1,3 +1,4 @@
+import { apiMessage, t } from "./i18n";
 import { isDemo } from "../services/demo";
 
 const BASE_URL = import.meta.env.VITE_API_URL;
@@ -20,10 +21,10 @@ export class ApiError extends Error {
   }
 }
 
-const NETWORK_MESSAGE = "Can't reach the server. Check your connection and try again.";
+const networkMessage = () => t("Can't reach the server. Check your connection and try again.");
 
 async function send(path: string, init: RequestInit): Promise<Response> {
-  if (isDemo()) throw new ApiError(403, "Unavailable in demo mode.");
+  if (isDemo()) throw new ApiError(403, t("Unavailable in demo mode."));
   try {
     return await fetch(`${BASE_URL}${path}`, {
       credentials: "include",
@@ -31,14 +32,15 @@ async function send(path: string, init: RequestInit): Promise<Response> {
       headers: { ...CSRF_HEADERS, ...(init.headers as Record<string, string> | undefined) },
     });
   } catch {
-    throw new ApiError(0, NETWORK_MESSAGE);
+    throw new ApiError(0, networkMessage());
   }
 }
 
 async function errorFrom(res: Response): Promise<ApiError> {
   const body = await res.json().catch(() => ({}));
   const detail = typeof body.detail === "string" ? body.detail : undefined;
-  return new ApiError(res.status, detail || "Something went wrong");
+  return new ApiError(res.status, detail ? apiMessage(detail) :
+    res.status === 422 ? t("Check the information you entered.") : t("Something went wrong"));
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {

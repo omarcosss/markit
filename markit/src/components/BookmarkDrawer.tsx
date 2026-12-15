@@ -1,3 +1,4 @@
+import { locale, t } from "../lib/i18n";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, EditPencil, Globe, Trash, Xmark } from "iconoir-react";
 import { toast } from "sonner";
@@ -36,7 +37,7 @@ function toEditable(b: Bookmark): EditableFields {
 }
 
 function formatSavedDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -106,7 +107,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
       return;
     }
     if (!fields.url.trim()) {
-      toast.error("URL can't be empty");
+      toast.error(t("URL can't be empty"));
       return;
     }
     setSaving(true);
@@ -120,10 +121,10 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
       setCurrentBookmark(updated);
       setFields(toEditable(updated));
       emitBookmarkUpdated(updated);
-      toast.success("Bookmark updated");
+      toast.success(t("Bookmark updated"));
       setIsEditing(false);
     } catch {
-      toast.error("Failed to update bookmark");
+      toast.error(t("Failed to update bookmark"));
     } finally {
       setSaving(false);
     }
@@ -132,10 +133,10 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
   const handleDelete = useCallback(async () => {
     try {
       await bookmarksService.remove(currentBookmark.id);
-      toast.success("Bookmark deleted");
+      toast.success(t("Bookmark deleted"));
       handleClose();
     } catch {
-      toast.error("Failed to delete bookmark");
+      toast.error(t("Failed to delete bookmark"));
     }
   }, [currentBookmark.id, handleClose]);
 
@@ -162,11 +163,11 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
 
   const copyUrl = useCallback(() => {
     navigator.clipboard.writeText(currentBookmark.url);
-    toast.success("Link copied");
+    toast.success(t("Link copied"));
   }, [currentBookmark.url]);
 
   const currentCollectionName =
-    collections.find((c) => c.id === fields.collectionId)?.name ?? "None";
+    collections.find((c) => c.id === fields.collectionId)?.name ?? t("None");
 
   return (
     <div
@@ -176,7 +177,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
     >
       <button
         type="button"
-        aria-label="Close drawer"
+        aria-label={t("Close drawer")}
         onClick={handleBackdropClick}
         className="absolute inset-0"
       />
@@ -210,7 +211,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
           <div className="flex flex-col gap-4">
             {isEditing ? (
               <Select
-                label="Collection"
+                label={t("Collection")}
                 size="lg"
                 value={fields.collectionId === null ? NO_COLLECTION : String(fields.collectionId)}
                 onChange={(key) =>
@@ -220,7 +221,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
                   }))
                 }
               >
-                <SelectItem id={NO_COLLECTION}>None</SelectItem>
+                <SelectItem id={NO_COLLECTION}>{t("None")}</SelectItem>
                 {collections.map((c) => (
                   <SelectItem key={c.id} id={String(c.id)}>
                     {c.name}
@@ -230,7 +231,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
             ) : (
               <>
                 <label htmlFor={collectionFieldId} className="text-stone-600 text-sm">
-                  Collection
+                  {t("Collection")}
                 </label>
                 <span
                   id={collectionFieldId}
@@ -251,17 +252,17 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
                   rel="noopener noreferrer"
                 >
                   <ArrowUpRight aria-hidden="true" />
-                  Open link
+                  {t("Open link")}
                 </a>
               </Button>
               {confirmDelete ? (
-                <div className="flex gap-3 w-full sm:w-auto" role="group" aria-label="Confirm delete">
+                <div className="flex gap-3 w-full sm:w-auto" role="group" aria-label={t("Confirm delete")}>
                   <Button
                     variant="secondary"
                     className="flex-1 justify-center"
                     onClick={() => setConfirmDelete(false)}
                   >
-                    Cancel
+                    {t("Cancel")}
                   </Button>
                   <Button
                     variant="secondary"
@@ -269,7 +270,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
                     onClick={handleDelete}
                   >
                     <Trash aria-hidden="true" />
-                    Confirm
+                    {t("Confirm")}
                   </Button>
                 </div>
               ) : (
@@ -277,7 +278,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
                   variant="secondary"
                   className="justify-center"
                   onClick={() => setConfirmDelete(true)}
-                  aria-label="Delete bookmark"
+                  aria-label={t("Delete bookmark")}
                 >
                   <Trash aria-hidden="true" />
                 </Button>
@@ -290,7 +291,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
           onClick={handleClose}
           variant="secondary"
           className="absolute top-3 left-3 shadow-lg"
-          aria-label="Close drawer"
+          aria-label={t("Close drawer")}
         >
           <Xmark width={18} height={18} strokeWidth={2} aria-hidden="true" />
         </Button>
@@ -303,7 +304,7 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
               variant="secondary"
               onClick={handleCancelEdit}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
           )}
           <Button
@@ -311,8 +312,8 @@ export default function BookmarkDrawer({ bookmark, onClose }: BookmarkDrawerProp
             variant={isEditing ? "primary" : "secondary"}
             loading={saving}
             disabled={isEditing && !isDirty}
-            title={isEditing ? "Save (⌘Enter)" : "Edit bookmark"}
-            aria-label={isEditing ? "Save changes" : "Edit bookmark"}
+            title={isEditing ? t("Save (⌘Enter)") : t("Edit bookmark")}
+            aria-label={isEditing ? t("Save changes") : t("Edit bookmark")}
             className="shadow-lg"
           >
             {isEditing ? (
@@ -368,7 +369,7 @@ function ReadView({
           {bookmark.title}
         </h2>
         <p className="text-sm text-stone-600">
-          Saved at{" "}
+          {t("Saved at")}{" "}
           <time dateTime={bookmark.created_at}>
             {formatSavedDate(bookmark.created_at)}
           </time>
@@ -385,18 +386,18 @@ function ReadView({
         >
           <span className="truncate">{bookmark.url}</span>
         </a>
-        <Button variant="ghost" onClick={onCopyUrl} aria-label="Copy link" className="shrink-0">
+        <Button variant="ghost" onClick={onCopyUrl} aria-label={t("Copy link")} className="shrink-0">
           <Copy aria-hidden="true" />
         </Button>
       </div>
 
-      <section className="flex flex-col gap-4" aria-label="Description">
-        <h3 className="text-stone-600 text-sm">Description</h3>
+      <section className="flex flex-col gap-4" aria-label={t("Description")}>
+        <h3 className="text-stone-600 text-sm">{t("Description")}</h3>
         {bookmark.description ? (
           <p>{bookmark.description}</p>
         ) : (
           <p className="text-stone-400 italic">
-            Insert a description for the bookmark.
+            {t("Insert a description for the bookmark.")}
           </p>
         )}
       </section>
@@ -422,20 +423,20 @@ function EditFields({
       }}
     >
       <TextField
-        label="Title"
+        label={t("Title")}
         value={fields.title}
         onChange={(v) => onChange((f) => ({ ...f, title: v }))}
         autoFocus
       />
       <TextField
-        label="URL"
+        label={t("URL")}
         type="text"
         inputMode="url"
         value={fields.url}
         onChange={(v) => onChange((f) => ({ ...f, url: v }))}
       />
       <TextField
-        label="Description"
+        label={t("Description")}
         multiline
         value={fields.description}
         onChange={(v) => onChange((f) => ({ ...f, description: v }))}

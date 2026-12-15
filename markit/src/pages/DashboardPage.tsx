@@ -1,3 +1,4 @@
+import { bookmarkCount, locale, t } from "../lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Search, Xmark } from "iconoir-react";
@@ -120,7 +121,7 @@ export default function DashboardPage() {
           navigate("/", { replace: true });
           return;
         }
-        setLoadError(err instanceof Error ? err.message : "Couldn't load your bookmarks.");
+        setLoadError(err instanceof Error ? err.message : t("Couldn't load your bookmarks."));
       }
     }
     load();
@@ -162,7 +163,7 @@ export default function DashboardPage() {
 
   const domains = Array.from(
     new Set(bookmarks.map((b) => b.domain).filter((d): d is string => !!d))
-  ).sort((a, b) => a.localeCompare(b));
+  ).sort((a, b) => a.localeCompare(b, locale));
 
   const filtered = (() => {
     let list = bookmarks;
@@ -193,15 +194,15 @@ export default function DashboardPage() {
         list.sort((a, b) => savedAt(a) - savedAt(b));
         break;
       case "title":
-        list.sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
+        list.sort((a, b) => titleOf(a).localeCompare(titleOf(b), locale));
         break;
       case "domain":
-        list.sort((a, b) => (a.domain ?? "").localeCompare(b.domain ?? ""));
+        list.sort((a, b) => (a.domain ?? "").localeCompare(b.domain ?? "", locale));
         break;
       case "default":
         // "All" is alphabetical; recents and collections keep newest-first order
         if (view.type === "all")
-          list.sort((a, b) => titleOf(a).localeCompare(titleOf(b)));
+          list.sort((a, b) => titleOf(a).localeCompare(titleOf(b), locale));
         break;
     }
     return list;
@@ -243,10 +244,10 @@ export default function DashboardPage() {
 
   const heading =
     view.type === "collection"
-      ? (collections.find((c) => c.id === view.id)?.name ?? "Bookmarks")
+      ? (collections.find((c) => c.id === view.id)?.name ?? t("Bookmarks"))
       : view.type === "recents"
-      ? "Recents"
-      : "All Bookmarks";
+      ? t("Recents")
+      : t("All Bookmarks");
 
   return (
     <Layout>
@@ -258,10 +259,10 @@ export default function DashboardPage() {
               <h2 className="text-2xl flex flex-wrap text-wrap gap-3 items-center font-brand font-bold align-middle text-stone-900 truncate">
                 {heading}
                 <span className="hidden md:inline text-stone-600 font-normal text-xs px-4 py-2 bg-stone-100 rounded-full">
-                  {filtered.length} bookmarks
+                  {bookmarkCount(filtered.length)}
                 </span>
               </h2>
-              <p className="md:hidden text-sm text-stone-500">{filtered.length} bookmarks</p>
+              <p className="md:hidden text-sm text-stone-500">{bookmarkCount(filtered.length)}</p>
             </div>
             {activeCollection && (
               <CollectionOptionsMenu collection={activeCollection} onRename={() => setRenaming(activeCollection)} />
@@ -282,14 +283,14 @@ export default function DashboardPage() {
             <input
               ref={mobileSearchRef}
               type="search"
-              aria-label="Search bookmarks"
-              placeholder="Search bookmarks…"
+              aria-label={t("Search bookmarks")}
+              placeholder={t("Search bookmarks…")}
               value={searchQuery}
               onChange={(e) => emitSearch(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && closeMobileSearch()}
               className="flex-1 min-w-0 bg-transparent text-[16px] text-stone-900 outline-none"
             />
-            <Button variant="ghost" size="sm" aria-label="Close search" onClick={closeMobileSearch}>
+            <Button variant="ghost" size="sm" aria-label={t("Close search")} onClick={closeMobileSearch}>
               <Xmark width={16} height={16} strokeWidth={2} />
             </Button>
           </div>
@@ -315,7 +316,7 @@ export default function DashboardPage() {
           <div className="flex flex-col items-center justify-center h-64 gap-4 text-stone-500">
             <p className="text-sm text-center px-4">{loadError}</p>
             <Button variant="secondary" onClick={() => setReloadKey((k) => k + 1)}>
-              Try again
+              {t("Try again")}
             </Button>
           </div>
         ) : filtered.length === 0 ? (
@@ -323,8 +324,8 @@ export default function DashboardPage() {
             <img src="/empty-state-doodle.svg" />
             <p className="text-lg font-semibold text-center px-4">
               {narrowed
-                ? <span>No bookmarks match your search or filters...</span>
-                : <span>No bookmarks yet. <button type="button" onClick={() => setAddingBookmark(true)} className="text-teal-500 cursor-pointer underline ">Try pasting a link to start.</button></span>}
+                ? <span>{t("No bookmarks match your search or filters...")}</span>
+                : <span>{t("No bookmarks yet.")} <button type="button" onClick={() => setAddingBookmark(true)} className="text-teal-500 cursor-pointer underline ">{t("Try pasting a link to start.")}</button></span>}
             </p>
           </div>
         ) : (

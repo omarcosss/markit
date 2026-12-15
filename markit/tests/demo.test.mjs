@@ -3,6 +3,10 @@ import test from "node:test";
 import { createServer } from "vite";
 
 test("demo data stays in the tab and resets on exit", async (t) => {
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: { getItem: () => "en-US" },
+  });
   let storage = new Map();
   Object.defineProperty(globalThis, "sessionStorage", {
     configurable: true,

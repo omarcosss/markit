@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { FilterList } from "iconoir-react";
 import "./FilterToggle.css";
 
@@ -21,11 +22,11 @@ export default function FilterToggle({ id, open, onToggle, showDot = false, cont
       className="filter-toggle"
     >
       <FilterList width={18} height={18} strokeWidth={1.8} aria-hidden="true" />
-      <span>Filters</span>
+      <span>{t("Filters")}</span>
       {showDot && !open && (
         <>
           <span className="filter-toggle__dot" aria-hidden="true" />
-          <span className="sr-only">(filters applied)</span>
+          <span className="sr-only">{t("(filters applied)")}</span>
         </>
       )}
     </button>

@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import "./orbital.css";
 
 interface OrbitalLoaderProps {
@@ -5,7 +6,7 @@ interface OrbitalLoaderProps {
 }
 
 export function OrbitalLoader({
-  label = "Loading..."
+  label = t("Loading...")
 }: OrbitalLoaderProps) {
   return (
     <div className="orbital-wrapper">

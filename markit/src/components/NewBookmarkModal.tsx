@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import Modal from "./Modal";
 import { useState, useEffect } from "react";
 import Button from "./Button";
@@ -33,7 +34,7 @@ export default function NewBookmarkModal({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     const trimmed = url.trim();
     if (!trimmed) {
-      setError("Please enter a URL");
+      setError(t("Please enter a URL"));
       return;
     }
     setScraping(true);
@@ -41,11 +42,11 @@ export default function NewBookmarkModal({ onClose }: { onClose: () => void }) {
     try {
       const result = await bookmarksService.scrape(normalizeUrl(trimmed));
       setScrapeResult(result);
-      setTitle(result.title ?? "New bookmark");
+      setTitle(result.title ?? t("New bookmark"));
       setDescription(result.description ?? "");
       setStep("details");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to fetch URL");
+      setError(err instanceof Error ? err.message : t("Failed to fetch URL"));
     } finally {
       setScraping(false);
     }
@@ -62,20 +63,20 @@ export default function NewBookmarkModal({ onClose }: { onClose: () => void }) {
         collection_id: collectionId === "" ? null : collectionId,
       });
       emitBookmarkAdded(bookmark);
-      toast.success("Bookmark saved");
+      toast.success(t("Bookmark saved"));
       onClose();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to save bookmark");
+      toast.error(err instanceof Error ? err.message : t("Failed to save bookmark"));
       setSaving(false);
     }
   }
 
   return (
-    <Modal onClose={onClose} title="Add new bookmark">
+    <Modal onClose={onClose} title={t("Add new bookmark")}>
       {step === "url" ? (
         scraping ? (
           <div className="flex flex-col justify-center gap-4">
-            <OrbitalLoader label="Fetching..." />
+            <OrbitalLoader label={t("Fetching...")} />
           </div>
         ) : (
           <form onSubmit={handleScrape} noValidate className="flex flex-col gap-6 px-2 pb-2" id="addBookmarkForm">
@@ -84,12 +85,12 @@ export default function NewBookmarkModal({ onClose }: { onClose: () => void }) {
               value={url}
               onChange={(v) => { setUrl(v); setError(""); }}
               autoFocus
-              label="Paste or type the link you want to bookmark"
+              label={t("Paste or type the link you want to bookmark")}
               errorMessage={error}
             />
             <div className="flex justify-end gap-3">
               <Button form="addBookmarkForm" type="submit" loading={scraping} className="flex-1 justify-center">
-                Next
+                {t("Next")}
               </Button>
             </div>
           </form>
@@ -97,31 +98,31 @@ export default function NewBookmarkModal({ onClose }: { onClose: () => void }) {
       ) : (
         saving ? (
           <div className="flex flex-col justify-center gap-4">
-            <OrbitalLoader label="Saving..." />
+            <OrbitalLoader label={t("Saving...")} />
           </div>
         ) : (
           <div className="flex flex-col gap-6 px-2 pb-2">
             {scrapeResult?.title && (
               <TextField
-                label="Title"
+                label={t("Title")}
                 value={title}
                 onChange={setTitle}
               />
             )}
             <TextField
-              label="Description"
+              label={t("Description")}
               multiline
               value={description}
               onChange={setDescription}
               rows={3}
-              description="Optional"
+              description={t("Optional")}
             />
             <Select
-              label="Collection"
+              label={t("Collection")}
               value={collectionId === "" ? NO_COLLECTION : String(collectionId)}
               onChange={(key) => setCollectionId(String(key) === NO_COLLECTION ? "" : Number(key))}
             >
-              <SelectItem id={NO_COLLECTION}>None</SelectItem>
+              <SelectItem id={NO_COLLECTION}>{t("None")}</SelectItem>
               {collections.map((c) => (
                 <SelectItem key={c.id} id={String(c.id)}>{c.name}</SelectItem>
               ))}
@@ -133,10 +134,10 @@ export default function NewBookmarkModal({ onClose }: { onClose: () => void }) {
                 onClick={() => setStep("url")}
                 disabled={saving}
               >
-                Back
+                {t("Back")}
               </Button>
               <Button className="flex-1 justify-center" onClick={handleSave} loading={saving}>
-                Save
+                {t("Save")}
               </Button>
             </div>
           </div>

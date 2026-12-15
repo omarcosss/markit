@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { EditPencil, MoreHoriz, Trash } from "iconoir-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -25,10 +26,10 @@ export default function CollectionOptionsMenu({
       emitCollectionRemoved(collection.id);
       // The collection was the open view: fall back to All Bookmarks.
       emitNavigate({ type: "all" });
-      toast.success(`"${collection.name}" deleted`);
+      toast.success(t("“{name}” deleted", { name: collection.name }));
       setConfirmDelete(false);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to delete collection");
+      toast.error(err instanceof Error ? err.message : t("Failed to delete collection"));
     } finally {
       setDeleting(false);
     }
@@ -37,18 +38,18 @@ export default function CollectionOptionsMenu({
   return (
     <div className="relative shrink-0">
       <MenuTrigger>
-        <MenuButton aria-label="Collection options">
+        <MenuButton aria-label={t("Collection options")}>
           <MoreHoriz width={20} height={20} />
         </MenuButton>
-        <Menu aria-label="Collection options">
-          <MenuItem id="rename" textValue="Rename" onAction={onRename}>
+        <Menu aria-label={t("Collection options")}>
+          <MenuItem id="rename" textValue={t("Rename")} onAction={onRename}>
             <EditPencil width={18} height={18} strokeWidth={2} />
-            Rename
+            {t("Rename")}
           </MenuItem>
           <MenuSeparator />
-          <MenuItem id="delete" textValue="Delete" variant="danger" onAction={() => setConfirmDelete(true)}>
+          <MenuItem id="delete" textValue={t("Delete")} variant="danger" onAction={() => setConfirmDelete(true)}>
             <Trash width={18} height={18} strokeWidth={2} />
-            Delete
+            {t("Delete")}
           </MenuItem>
         </Menu>
       </MenuTrigger>
@@ -56,7 +57,7 @@ export default function CollectionOptionsMenu({
       {confirmDelete && (
         <Modal
           size="sm"
-          title="Delete collection?"
+          title={t("Delete collection?")}
           onClose={() => setConfirmDelete(false)}
           footer={
             <>
@@ -66,7 +67,7 @@ export default function CollectionOptionsMenu({
                 onClick={() => setConfirmDelete(false)}
                 disabled={deleting}
               >
-                Cancel
+                {t("Cancel")}
               </Button>
               <Button
                 className="flex-1 justify-center bg-red-600! hover:bg-red-700! text-white!"
@@ -74,13 +75,13 @@ export default function CollectionOptionsMenu({
                 onClick={handleDelete}
               >
                 <Trash width={16} height={16} strokeWidth={2} />
-                Delete
+                {t("Delete")}
               </Button>
             </>
           }
         >
           <p className="text-sm text-stone-600">
-            “{collection.name}” will be deleted. Its bookmarks will be kept.
+            {t("“{name}” will be deleted. Its bookmarks will be kept.", { name: collection.name })}
           </p>
         </Modal>
       )}

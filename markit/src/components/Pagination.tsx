@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { FastArrowLeft, FastArrowRight, NavArrowLeft, NavArrowRight } from "iconoir-react";
 import Button from "./Button";
@@ -65,18 +66,18 @@ export default function Pagination({
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={t("Pagination")}
       className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mx-2 mt-6 px-4 py-3"
     >
       <p className="text-sm text-stone-500 order-1">
-        Showing {start}-{end} from {total}
+        {t("Showing")} {start}-{end} {t("from")} {total}
       </p>
 
       <div className="flex items-center gap-1 order-3 w-full justify-center sm:order-2 sm:w-auto">
         <Button
           variant="ghost"
           size="sm"
-          aria-label="First page"
+          aria-label={t("First page")}
           onClick={() => onPageChange(1)}
           disabled={atFirst}
         >
@@ -85,7 +86,7 @@ export default function Pagination({
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Previous page"
+          aria-label={t("Previous page")}
           onClick={() => onPageChange(page - 1)}
           disabled={atFirst}
         >
@@ -96,7 +97,7 @@ export default function Pagination({
           <input
             type="text"
             inputMode="numeric"
-            aria-label="Current page"
+            aria-label={t("Current page")}
             value={draft}
             onChange={(e) => setDraft(e.target.value.replace(/\D/g, "").slice(0, 4))}
             onBlur={commitDraft}
@@ -104,13 +105,13 @@ export default function Pagination({
             onFocus={(e) => e.currentTarget.select()}
             className="w-12 h-9 rounded-xl border border-stone-200 bg-white text-center text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
-          <span>of {pageCount}</span>
+          <span>{t("of")} {pageCount}</span>
         </div>
 
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Next page"
+          aria-label={t("Next page")}
           onClick={() => onPageChange(page + 1)}
           disabled={atLast}
         >
@@ -119,7 +120,7 @@ export default function Pagination({
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Last page"
+          aria-label={t("Last page")}
           onClick={() => onPageChange(pageCount)}
           disabled={atLast}
         >
@@ -128,7 +129,7 @@ export default function Pagination({
       </div>
 
       <div className="flex items-center gap-2 text-sm text-stone-500 order-2 sm:order-3">
-        <span id="rows-per-page-label">Rows per page:</span>
+        <span id="rows-per-page-label">{t("Rows per page:")}</span>
         <Select
           aria-labelledby="rows-per-page-label"
           size="sm"

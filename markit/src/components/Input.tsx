@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useId, useState, type ChangeEvent, type FocusEvent, type InputHTMLAttributes } from 'react';
 import './Input.css';
 
@@ -38,6 +39,7 @@ export default function Input({
   };
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    event.currentTarget.setCustomValidity("");
     if (isTouched) {
       setHasNativeInvalid(!event.currentTarget.validity.valid);
     }
@@ -74,6 +76,11 @@ export default function Input({
           aria-describedby={messageId}
           className={inputClasses}
           placeholder={rest.placeholder ?? (label ? ' ' : rest.placeholder)}
+          onInvalid={({ currentTarget }) => {
+            currentTarget.setCustomValidity(currentTarget.validity.valueMissing
+              ? t("Please fill out this field.")
+              : t("Invalid format."));
+          }}
           onBlur={handleBlur}
           onChange={handleChange}
         />
@@ -90,7 +97,7 @@ export default function Input({
         aria-live="polite"
         className={`input__message${error || hasNativeInvalid ? " input__message--error" : ""}`}
       >
-        {error || (hasNativeInvalid ? "Invalid format." : helperText)}
+        {error || (hasNativeInvalid ? t("Invalid format.") : helperText)}
       </small>
     </div>
   );

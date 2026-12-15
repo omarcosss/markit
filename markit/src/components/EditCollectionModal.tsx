@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useState, type FormEvent } from "react";
 import { collectionsService } from "../services/collections";
 import { emitCollectionUpdated } from "../lib/events";
@@ -23,7 +24,7 @@ export default function EditCollectionModal({
     e.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
-      setError("Please enter a name");
+      setError(t("Please enter a name"));
       return;
     }
     if (trimmed === collection.name) {
@@ -35,20 +36,20 @@ export default function EditCollectionModal({
     try {
       const updated = await collectionsService.update(collection.id, trimmed);
       emitCollectionUpdated(updated);
-      toast.success("Collection renamed");
+      toast.success(t("Collection renamed"));
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to rename collection");
+      setError(err instanceof Error ? err.message : t("Failed to rename collection"));
       setSaving(false);
     }
   }
 
   return (
-    <Modal title="Rename collection" onClose={onClose}>
+    <Modal title={t("Rename collection")} onClose={onClose}>
       {saving ? (
         <div className="flex flex-col justify-center gap-4">
           <div className="loader self-center"></div>
-          <span className="text-center text-stone-600 text-sm">Saving…</span>
+          <span className="text-center text-stone-600 text-sm">{t("Saving…")}</span>
         </div>
       ) : (
         <form onSubmit={handleSave} id="editCollectionForm" className="flex flex-col gap-6">
@@ -56,14 +57,14 @@ export default function EditCollectionModal({
           <TextField
             value={name}
             onChange={(v) => { setName(v); setError(""); }}
-            label="Collection name"
+            label={t("Collection name")}
             maxLength={100}
             autoFocus
             errorMessage={error}
           />
           <Divisor />
           <Button className="self-end" type="submit" form="editCollectionForm" loading={saving}>
-            Save
+            {t("Save")}
           </Button>
         </form>
       )}
