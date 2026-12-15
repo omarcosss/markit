@@ -129,9 +129,9 @@ export default function Pagination({
       </div>
 
       <div className="flex items-center gap-2 text-sm text-stone-500 order-2 sm:order-3">
-        <span id="rows-per-page-label">{t("Rows per page:")}</span>
+        <span id="items-per-page-label">{t("Items per page:")}</span>
         <Select
-          aria-labelledby="rows-per-page-label"
+          aria-labelledby="items-per-page-label"
           size="sm"
           className="w-20"
           value={String(pageSize)}
