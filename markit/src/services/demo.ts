@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import type { Bookmark, Collection, ScrapeResult, User } from "../types/index.ts";
 
 const KEY = "markit:demo:v1";
@@ -15,18 +16,18 @@ function seed(): Demo {
     id: i + 1, name, created_at: date(90), bookmark_count: 0,
   }));
   const links: [number, string, string, string, number][] = [
-    [1, "Marcos Costa · Portfolio", "https://marcosc.dev", "Explore my work and get in touch.", 0],
-    [1, "Markit · Source code", "https://github.com/omarcosss/markit", "Explore the React frontend and FastAPI backend behind this demo.", 1],
-    [1, "Marcos on GitHub", "https://github.com/omarcosss", "More projects and repositories.", 2],
-    [2, "React", "https://react.dev", "Components, state and hooks for interactive interfaces.", 3],
-    [3, "FastAPI", "https://fastapi.tiangolo.com", "Building typed APIs in Python.", 5],
-    [4, "React Aria", "https://react-spectrum.adobe.com/react-aria/", "Accessible menus, dialogs and form controls.", 6],
-    [2, "TypeScript Handbook", "https://www.typescriptlang.org/docs/handbook/intro.html", "A guide to typing application data.", 9],
-    [4, "Tailwind CSS", "https://tailwindcss.com", "Responsive layouts and utility classes.", 12],
-    [3, "SQLAlchemy", "https://www.sqlalchemy.org", "Mapping Python models to relational data.", 15],
-    [2, "Vite", "https://vite.dev", "Development server and production builds.", 23],
-    [3, "Pydantic", "https://docs.pydantic.dev", "Validating API requests and responses.", 32],
-    [4, "Iconoir", "https://iconoir.com", "The icon library used in Markit.", 45],
+    [1, t("Marcos Costa · Portfolio"), "https://marcosc.dev", t("Explore my work and get in touch."), 0],
+    [1, t("Markit · Source code"), "https://github.com/omarcosss/markit", t("Explore the React frontend and FastAPI backend behind this demo."), 1],
+    [1, t("Marcos on GitHub"), "https://github.com/omarcosss", t("More projects and repositories."), 2],
+    [2, "React", "https://react.dev", t("Components, state and hooks for interactive interfaces."), 3],
+    [3, "FastAPI", "https://fastapi.tiangolo.com", t("Building typed APIs in Python."), 5],
+    [4, "React Aria", "https://react-spectrum.adobe.com/react-aria/", t("Accessible menus, dialogs and form controls."), 6],
+    [2, t("TypeScript Handbook"), "https://www.typescriptlang.org/docs/handbook/intro.html", t("A guide to typing application data."), 9],
+    [4, "Tailwind CSS", "https://tailwindcss.com", t("Responsive layouts and utility classes."), 12],
+    [3, "SQLAlchemy", "https://www.sqlalchemy.org", t("Mapping Python models to relational data."), 15],
+    [2, "Vite", "https://vite.dev", t("Development server and production builds."), 23],
+    [3, "Pydantic", "https://docs.pydantic.dev", t("Validating API requests and responses."), 32],
+    [4, "Iconoir", "https://iconoir.com", t("The icon library used in Markit."), 45],
   ];
   const bookmarks = links.map(([collection_id, title, url, description, days], i) => {
     const domain = new URL(url).hostname;
@@ -36,7 +37,7 @@ function seed(): Demo {
     };
   });
   return {
-    user: { id: 0, name: "Demo Guest", email: "demo@example.com", is_active: true, created_at: date(90) },
+    user: { id: 0, name: t("Demo Guest"), email: "demo@example.com", is_active: true, created_at: date(90) },
     collections, bookmarks, nextId: bookmarks.length + 1,
   };
 }
@@ -63,7 +64,7 @@ function save(data: Demo) {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(data));
   } catch {
-    throw new Error("Unable to save the demo. Check your browser storage settings.");
+    throw new Error(t("Unable to save the demo. Check your browser storage settings."));
   }
   active = data;
 }
@@ -78,18 +79,18 @@ export function endDemo() {
 }
 
 function snapshot() {
-  if (!active) throw new Error("Demo session ended.");
+  if (!active) throw new Error(t("Demo session ended."));
   return structuredClone(active);
 }
 
 function find<T extends { id: number }>(items: T[], id: number): T {
   const item = items.find(item => item.id === id);
-  if (!item) throw new Error("Item not found");
+  if (!item) throw new Error(t("Item not found"));
   return item;
 }
 
 function metadata(url: string): ScrapeResult {
-  if (!URL.canParse(url) || !/^https?:\/\//i.test(url)) throw new Error("Enter a valid HTTP or HTTPS URL");
+  if (!URL.canParse(url) || !/^https?:\/\//i.test(url)) throw new Error(t("Enter a valid HTTP or HTTPS URL"));
   const domain = new URL(url).hostname;
   // Never send a visitor's URL to a scraper or favicon service.
   return { url, domain, title: domain, description: null, favicon: null, thumbnail: null };

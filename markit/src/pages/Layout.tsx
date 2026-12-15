@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 import { isDemo } from "../services/demo";
@@ -13,7 +14,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="flex flex-col h-dvh overflow-hidden bg-stone-50">
       {isDemo() && (
         <aside className="flex shrink-0 items-center justify-center gap-4 bg-teal-50 px-4 py-2 text-sm text-teal-900">
-          <span><strong>Demo</strong> · Changes clear when you exit or close this tab.</span>
+          <span><strong>{t("Demo")}</strong> {t("· Changes clear when you exit or close this tab.")}</span>
           <button
             className="shrink-0 cursor-pointer font-semibold underline underline-offset-2"
             onClick={async () => {
@@ -21,7 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               navigate("/", { replace: true });
             }}
           >
-            Exit demo
+            {t("Exit demo")}
           </button>
         </aside>
       )}

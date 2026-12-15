@@ -6,7 +6,11 @@ Save and organise your bookmarks. Paste a URL and Markit scrapes the title, desc
 
 Select **Try the demo** on the sign-in screen to explore a sample library without registering. Changes stay in this tab’s session storage across refreshes. Exit the demo or close the tab to discard them. New links use the domain as an editable title so the demo never submits your URLs to the scraping API.
 
-Run the isolation test from the frontend directory with `node --test tests/demo.test.mjs`.
+## Languages
+
+Markit supports English and Brazilian Portuguese. The first supported browser language sets the default, falling back to English. Choose a language on the sign-in screen or under Account to save a preference in this browser. Sample bookmarks use the language selected when the demo starts. Switching languages leaves saved content untouched.
+
+Run the frontend tests from the frontend directory with `node --test tests/*.test.mjs`.
 
 ## Tech Stack
 

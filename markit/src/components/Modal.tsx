@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Xmark } from "iconoir-react";
 import Button from "./Button";
@@ -63,7 +64,7 @@ export default function Modal({
           <Button
             variant="ghost"
             onClick={handleClose}
-            aria-label="Close"
+            aria-label={t("Close")}
             type="button"
             className="absolute top-4 right-4 z-10"
           >
@@ -74,7 +75,7 @@ export default function Modal({
             {title && (
               <h2 className="text-xl font-semibold m-0 font-brand">{title}</h2>
             )}
-            <Button variant="ghost" onClick={handleClose} aria-label="Close" type="button">
+            <Button variant="ghost" onClick={handleClose} aria-label={t("Close")} type="button">
               <Xmark width={18} height={18} className="text-stone-600" />
             </Button>
           </div>

@@ -1,3 +1,5 @@
+import LanguageSelect from "../components/LanguageSelect";
+import { locale, t } from "../lib/i18n";
 import { useEffect, useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { startDemo } from "../services/demo";
@@ -12,7 +14,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validateEmail(value: string): string {
   if (!value) return "";
-  return EMAIL_RE.test(value) ? "" : "Enter a valid email address";
+  return EMAIL_RE.test(value) ? "" : t("Enter a valid email address");
 }
 
 export default function HomePage() {
@@ -68,7 +70,7 @@ export default function HomePage() {
       emitNavigate({ type: "all" });
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not start demo");
+      setError(err instanceof Error ? err.message : t("Could not start demo"));
     }
   }
 
@@ -80,7 +82,7 @@ export default function HomePage() {
       await usersService.login(email, password);
       navigate("/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : t("Login failed"));
     } finally {
       setLoading(false);
     }
@@ -99,7 +101,7 @@ export default function HomePage() {
       await usersService.login(email, password);
       navigate("/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Sign up failed");
+      setError(err instanceof Error ? err.message : t("Sign up failed"));
     } finally {
       setLoading(false);
     }
@@ -107,10 +109,12 @@ export default function HomePage() {
 
   const passwordHelperText =
     password.length === 0
-      ? "Use 8+ characters with letters and numbers"
+      ? t("Use 8+ characters with letters and numbers")
       : password.length < 8
-      ? `${8 - password.length} more character${8 - password.length === 1 ? "" : "s"} needed`
-      : "Looks good!";
+      ? password.length === 7
+        ? t("1 more character needed")
+        : t("{count} more characters needed", { count: 8 - password.length })
+      : t("Looks good!");
 
   return (
     // On phones the card fills the whole screen: no outer padding, border, radius or shadow.
@@ -118,16 +122,19 @@ export default function HomePage() {
       <div className="overflow-hidden grid grid-cols-1 md:grid-cols-5 grid-rows-[auto_1fr] md:grid-rows-1 w-full max-w-4xl max-md:min-h-dvh md:border md:border-stone-200 md:rounded-4xl md:shadow-xl">
         <div className="relative row-span-1 col-span-1 md:col-span-2 bg-stone-50 md:border-r md:border-stone-200 py-14 px-6 items-end flex flex-col gap-4 overflow-hidden">
           <img src="/logo.svg" className="w-1/2" />
-          <h4 className="">Book<span className="font-bold">mark <span className="text-teal-600">it</span></span> wherever, whenever.</h4>
+          <h4 className="text-right">
+            {locale === "pt-BR" ? <>Salve seus <strong className="text-teal-700">links</strong> onde e quando quiser.</> : <>Book<span className="font-bold">mark <span className="text-teal-600">it</span></span> wherever, whenever.</>}
+          </h4>
           <img src={form == "login" ? "/float.svg" : "/clumsy.svg"} className="welcome-character " />
         </div>
-        <div className="flex flex-col row-span-1 col-span-1 md:col-span-3 px-8 md:px-14 py-10 md:py-16 bg-white">
-          <div className="flex flex-col gap-2  mb-8">
+        <div className="flex flex-col row-span-1 col-span-1 md:col-span-3 px-8 md:px-14 py-6 md:py-10 bg-white">
+          <LanguageSelect />
+          <div className="flex flex-col gap-2 mt-3 mb-6">
             <h2 className="font-bold text-3xl font-brand">
-              {form == "login" ? "Welcome back!" : "Create an account"}
+              {form == "login" ? t("Welcome back!") : t("Create an account")}
             </h2>
             <h4 className="text-stone-600">
-              {form == "login" ? "Sign in to your account" : "Start organizing your links today"}
+              {form == "login" ? t("Sign in to your account") : t("Start organizing your links today")}
               
             </h4>
           </div>
@@ -135,14 +142,14 @@ export default function HomePage() {
             <>
               <form onSubmit={handleLogin} id="signInForm" className="flex flex-col gap-1 mb-4">
                 <Input
-                  label="Email"
+                  label={t("Email")}
                   type="email"
                   value={email}
                   onChange={handleEmailChange}
                   required
                 />
                 <Input
-                  label="Password"
+                  label={t("Password")}
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -154,31 +161,31 @@ export default function HomePage() {
               </form>
 
               <Button type="submit" form="signInForm" loading={loading} className="w-full mt-2 justify-center" size="lg">
-                Sign in
+                {t("Sign in")}
               </Button>
-              <div className="text-sm text-stone-600 flex gap-4 p-4 justify-center items-center text-nowrap">
+              <div className="text-sm text-stone-600 grid grid-cols-[1fr_3fr_1fr] grid-rows-1 gap-2 py-4 justify-center items-center text-center">
                 <div className="divisor" />
-                Don't have an account?
+                <p className="">{t("Don't have an account?")}</p>
                 <div className="divisor" />
               </div>
-              <Button variant="secondary" className="justify-center" onClick={onSwitchToSignup} size="lg">Create account</Button>
-              <p className="mt-2 text-center text-sm text-stone-500">or</p>
+              <Button variant="secondary" className="justify-center" onClick={onSwitchToSignup} size="lg">{t("Create account")}</Button>
+              <p className="mt-2 text-center text-sm text-stone-500">{t("or")}</p>
               <Button variant="secondary" size="lg" disabled={loading} onClick={handleDemo} className="mt-3 justify-center text-teal-800">
-                Try the demo
+                {t("Try the demo")}
               </Button>
-              <p className="mt-2 text-center text-sm text-stone-500">No account needed. Changes stay in this tab.</p>
+              <p className="mt-2 text-center text-sm text-stone-500">{t("No account needed. Changes stay in this tab.")}</p>
             </>
             :
             <>
               <form onSubmit={handleSignup} id="signUpForm" className="flex flex-col gap-1 mb-4">
                 <Input
-                  label="Name"
+                  label={t("Name")}
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
                 <Input
-                  label="Email"
+                  label={t("Email")}
                   type="email"
                   value={email}
                   error={emailError}
@@ -187,7 +194,7 @@ export default function HomePage() {
                   required
                 />
                 <Input
-                  label="Password"
+                  label={t("Password")}
                   type="password"
                   value={password}
                   helperText={passwordHelperText}
@@ -200,15 +207,15 @@ export default function HomePage() {
               </form>
               
               <Button size="lg" type="submit" form="signUpForm" loading={loading} className="w-full mt-2 justify-center">
-                Sign up
+                {t("Sign up")}
               </Button>
         
-              <p className="text-sm text-stone-600 flex gap-4 p-4 justify-center items-center text-nowrap">
+              <div className="text-sm text-stone-600 flex gap-2 py-4 justify-center items-center text-center">
                 <div className="divisor" />
-                Already have an account?
+                {t("Already have an account?")}
                 <div className="divisor" />
-              </p>
-              <Button size="lg" variant="secondary" className="justify-center" onClick={onSwitchToLogin}>Log in</Button>
+              </div>
+              <Button size="lg" variant="secondary" className="justify-center" onClick={onSwitchToLogin}>{t("Log in")}</Button>
             </>
           }
         </div>

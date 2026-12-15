@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useState, type FormEvent } from "react";
 import { collectionsService } from "../services/collections";
 import { emitCollectionAdded } from "../lib/events";
@@ -14,7 +15,7 @@ export default function NewCollectionModal({ onClose }: { onClose: () => void })
   async function handleNewCollection(e: FormEvent) {
     e.preventDefault();
     if (!title.trim()) {
-      setError("Please enter a title");
+      setError(t("Please enter a title"));
       return;
     }
     setAdding(true);
@@ -22,35 +23,35 @@ export default function NewCollectionModal({ onClose }: { onClose: () => void })
     try {
       const col = await collectionsService.create(title.trim());
       emitCollectionAdded(col);
-      toast.success(`"${col.name}" created`);
+      toast.success(t("“{name}” created", { name: col.name }));
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create collection");
+      setError(err instanceof Error ? err.message : t("Failed to create collection"));
       setAdding(false);
     }
   }
 
   return (
     <Modal
-      title="Create new collection"
+      title={t("Create new collection")}
       onClose={onClose}
     >
       {adding ? (
         <div className="flex flex-col justify-center gap-4">
           <div className="loader self-center"></div>
-          <span className="text-center text-stone-600 text-sm">Creating new collection…</span>
+          <span className="text-center text-stone-600 text-sm">{t("Creating new collection…")}</span>
         </div>
       ) : (
         <form onSubmit={handleNewCollection} id="newCollectionForm" className="flex flex-col gap-6">
           <TextField
             value={title}
             onChange={(v) => { setTitle(v); setError(""); }}
-            label="What would you like to call it?"
+            label={t("What would you like to call it?")}
             autoFocus
             errorMessage={error}
           />
           <Button className="self-end" type="submit" form="newCollectionForm" loading={adding}>
-            Create
+            {t("Create")}
           </Button>
         </form>
       )}

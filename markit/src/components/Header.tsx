@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { Plus, Search, Xmark } from "iconoir-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -44,7 +45,7 @@ export default function Header() {
         <input
           id="searchInput"
           type="search"
-          placeholder="Search bookmarks…"
+          placeholder={t("Search bookmarks…")}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -59,7 +60,7 @@ export default function Header() {
           onClick={() => (setQuery(""), emitSearch(""))}
           size="md"
           variant="ghost"
-          aria-label="Clear search"
+          aria-label={t("Clear search")}
         >
           <Xmark width={15} height={15} strokeWidth={2} />
         </Button>
@@ -83,13 +84,13 @@ export default function Header() {
             onClick={() => setModal("newBookmark")}
           >
             <Plus />
-            New Bookmark
+            {t("New Bookmark")}
           </Button>
           {user && (
             <button
               type="button"
               onClick={() => setModal("userInfo")}
-              aria-label="Account"
+              aria-label={t("Account")}
               className="w-12 h-12 shrink-0 rounded-full overflow-hidden bg-teal-100 hover:ring-2 hover:ring-teal-300 transition"
             >
               <img src={avatarUrl} alt="" className="w-full h-full" />

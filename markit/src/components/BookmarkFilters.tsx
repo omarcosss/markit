@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import Button from "./Button";
 import { Select, SelectItem } from "./Select";
 import "./BookmarkFilters.css";
@@ -34,25 +35,25 @@ export default function BookmarkFilters({
           id="bookmark-filters"
           className="flex flex-wrap w-full gap-8 mb-4 overflow-visible p-2 items-end"
           role="group"
-          aria-label="Filter bookmarks"
+          aria-label={t("Filter bookmarks")}
         >
           <Select
-            label="Sort by"
+            label={t("Sort by")}
             className="flex-1"
             value={filters.sort}
             onChange={(key) =>
               onChange({ ...filters, sort: String(key) as SortOption })
             }
           >
-            <SelectItem id="default">Default</SelectItem>
-            <SelectItem id="newest">Newest saved</SelectItem>
-            <SelectItem id="oldest">Oldest saved</SelectItem>
-            <SelectItem id="title">Title (A–Z)</SelectItem>
-            <SelectItem id="domain">Domain (A–Z)</SelectItem>
+            <SelectItem id="default">{t("Default")}</SelectItem>
+            <SelectItem id="newest">{t("Newest saved")}</SelectItem>
+            <SelectItem id="oldest">{t("Oldest saved")}</SelectItem>
+            <SelectItem id="title">{t("Title (A–Z)")}</SelectItem>
+            <SelectItem id="domain">{t("Domain (A–Z)")}</SelectItem>
           </Select>
 
           <Select
-            label="Domain"
+            label={t("Domain")}
             className="flex-1"
             value={filters.domain || ALL_DOMAINS}
             onChange={(key) =>
@@ -62,7 +63,7 @@ export default function BookmarkFilters({
               })
             }
           >
-            <SelectItem id={ALL_DOMAINS}>All domains</SelectItem>
+            <SelectItem id={ALL_DOMAINS}>{t("All domains")}</SelectItem>
             {domains.map((d) => (
               <SelectItem key={d} id={d}>
                 {d}
@@ -71,7 +72,7 @@ export default function BookmarkFilters({
           </Select>
 
           <Select
-            label="Saved"
+            label={t("Saved")}
             className="flex-1"
             value={filters.savedWithin}
             onChange={(key) =>
@@ -81,15 +82,15 @@ export default function BookmarkFilters({
               })
             }
           >
-            <SelectItem id="any">Any time</SelectItem>
-            <SelectItem id="7">Last 7 days</SelectItem>
-            <SelectItem id="30">Last 30 days</SelectItem>
-            <SelectItem id="365">Last year</SelectItem>
+            <SelectItem id="any">{t("Any time")}</SelectItem>
+            <SelectItem id="7">{t("Last 7 days")}</SelectItem>
+            <SelectItem id="30">{t("Last 30 days")}</SelectItem>
+            <SelectItem id="365">{t("Last year")}</SelectItem>
           </Select>
 
           {active && (
             <span className="text-sm text-stone-400  py-3" aria-live="polite">
-              {resultCount} {resultCount === 1 ? "result" : "results"}
+              {resultCount} {resultCount === 1 ? t("result") : t("results")}
             </span>
           )}
 
@@ -100,7 +101,7 @@ export default function BookmarkFilters({
               className=""
               onClick={() => onChange(DEFAULT_FILTERS)}
             >
-              Clear filters
+              {t("Clear filters")}
             </Button>
           )}
         </div>

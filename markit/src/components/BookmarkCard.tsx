@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { ArrowUpRight, BookStack, Copy, MoreHoriz, Trash } from "iconoir-react";
 import type { Bookmark } from "../types";
 import Button from "./Button";
@@ -60,36 +61,36 @@ function BookmarkCard({
             </div>
             <p className="flex flex-1 text-xs text-stone-600 gap-1 -ml-1">
               <BookStack width={16} height={16} className="shrink-0" />
-              {collectionName ?? <span className="text-stone-400">No collection</span>}
+              {collectionName ?? <span className="text-stone-400">{t("No collection")}</span>}
             </p>
           </div>
         </div>
       </div>
 
       <MenuTrigger>
-        <MenuButton aria-label="Bookmark options" className="z-10 absolute top-2 right-2">
+        <MenuButton aria-label={t("Bookmark options")} className="z-10 absolute top-2 right-2">
           <MoreHoriz width={24} height={24} />
         </MenuButton>
-        <Menu aria-label="Bookmark options">
-          <MenuItem id="open" textValue="Open" href={safeHref(bookmark.url)} target="_blank" rel="noopener noreferrer">
+        <Menu aria-label={t("Bookmark options")}>
+          <MenuItem id="open" textValue={t("Open")} href={safeHref(bookmark.url)} target="_blank" rel="noopener noreferrer">
             <ArrowUpRight width={18} height={18} strokeWidth={2} />
-            Open
+            {t("Open")}
           </MenuItem>
           <MenuItem
             id="copy"
-            textValue="Copy link"
+            textValue={t("Copy link")}
             onAction={() => {
               navigator.clipboard.writeText(bookmark.url);
-              toast.success("Link copied");
+              toast.success(t("Link copied"));
             }}
           >
             <Copy width={18} height={18} strokeWidth={2} />
-            Copy link
+            {t("Copy link")}
           </MenuItem>
           <MenuSeparator />
-          <MenuItem id="delete" textValue="Delete" variant="danger" onAction={() => setConfirmDelete(true)}>
+          <MenuItem id="delete" textValue={t("Delete")} variant="danger" onAction={() => setConfirmDelete(true)}>
             <Trash width={18} height={18} strokeWidth={2} />
-            Delete
+            {t("Delete")}
           </MenuItem>
         </Menu>
       </MenuTrigger>
@@ -97,12 +98,12 @@ function BookmarkCard({
       {confirmDelete && (
         <Modal
           size="sm"
-          title="Delete bookmark?"
+          title={t("Delete bookmark?")}
           onClose={() => setConfirmDelete(false)}
           footer={
             <>
               <Button variant="secondary" className="flex-1 justify-center" onClick={() => setConfirmDelete(false)}>
-                Cancel
+                {t("Cancel")}
               </Button>
               <Button
                 className="flex-1 justify-center bg-red-600! hover:bg-red-700! text-white!"
@@ -112,13 +113,13 @@ function BookmarkCard({
                 }}
               >
                 <Trash width={16} height={16} strokeWidth={2} />
-                Delete
+                {t("Delete")}
               </Button>
             </>
           }
         >
           <p className="text-sm text-stone-600">
-            This removes “{bookmark.title ?? bookmark.domain ?? bookmark.url}” from your account. This can't be undone.
+            {t("This removes “{name}” from your account. This can't be undone.", { name: bookmark.title ?? bookmark.domain ?? bookmark.url })}
           </p>
         </Modal>
       )}

@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { BookmarkBook, ClockRotateRight, Plus } from "iconoir-react";
 import Button from "./Button";
 import { useEffect, useState, type ReactNode } from "react";
@@ -82,13 +83,13 @@ export default function Sidebar() {
   return (
     <aside className="w-72 md:w-62 shrink-0 flex flex-col gap-3 px-3 py-4 h-full">
       <SidebarItem
-        label="All Bookmarks"
+        label={t("All Bookmarks")}
         icon={<BookmarkBook />}
         active={view.type === "all"}
         onClick={() => navigate_to({ type: "all" })}
       />
       <SidebarItem
-        label="Recents"
+        label={t("Recents")}
         icon={<ClockRotateRight />}
         active={view.type === "recents"}
         onClick={() => navigate_to({ type: "recents" })}
@@ -99,9 +100,9 @@ export default function Sidebar() {
       <div className="px-4 pt-1 flex justify-between">
         <h3 className="flex gap-2 items-center font-semibold text-stone-600">
           {/* <BookStack /> */}
-          Collections
+          {t("Collections")}
         </h3>
-        <Button size="sm" variant="secondary" title="Add new collection" onClick={() => setModal("newCollection")}>
+        <Button size="sm" variant="secondary" title={t("Add new collection")} onClick={() => setModal("newCollection")}>
           <Plus width={14} height={14} />
         </Button>
       </div>
